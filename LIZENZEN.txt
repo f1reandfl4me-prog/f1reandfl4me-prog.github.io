@@ -1,0 +1,24 @@
+LIZENZEN
+
+Diese App steht unter der GNU General Public License v3 oder neuer, weil sie chessground und Stockfish enthält.
+Quelltext: Alle Dateien der App sind unverpackter Quelltext.
+GPL-Text: lib/stockfish/COPYING.txt
+
+Bestandteile
+- Stockfish 19 (lite, single-thread, WebAssembly), GPL-3.0. Quelltext: https://github.com/official-stockfish/Stockfish und https://github.com/nmrugg/stockfish.js
+- chessground 9.2.1, GPL-3.0. Quelltext: https://github.com/lichess-org/chessground
+- chess.js 1.4.0, BSD-2-Clause, siehe lib/chess.js.LICENSE
+- Aufgaben: Lichess-Aufgabendatenbank, CC0. https://database.lichess.org/#puzzles
+- Schrift Archivo, SIL Open Font License 1.1. https://github.com/Omnibus-Type/Archivo
+- Figuren "Staunty" von sadsnake1, CC BY-NC-SA 4.0. https://github.com/lichess-org/lila
+  Die Figuren sind damit nicht für kommerzielle Nutzung frei. Das App-Symbol zeigt den Springer aus diesem Satz.
+
+Porträts (zugeschnitten und in Graustufen umgewandelt)
+- Emanuel Lasker: Bundesarchiv, Bild 102-00457, CC BY-SA 3.0 DE, https://creativecommons.org/licenses/by-sa/3.0/de/
+- Michail Tal: Harry Pot / Anefo, CC BY-SA 3.0 NL, https://creativecommons.org/licenses/by-sa/3.0/nl/
+- Garri Kasparow: Fryta 73, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
+- Magnus Carlsen: Frans Peeters, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
+- Paul Morphy, Adolf Anderssen, José Raúl Capablanca, Siegbert Tarrasch, Richard Réti: gemeinfrei
+Alle über Wikimedia Commons. Die bearbeiteten Bilder stehen unter derselben Lizenz wie die Vorlage.
+
+Kein Angebot von chess.com und nicht mit chess.com verbunden. Partien kommen aus der öffentlichen Schnittstelle von chess.com.
