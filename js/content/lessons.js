@@ -1,7 +1,7 @@
 // Kurzlektionen. Schritte: info | move (accept: 'mate' | [uci...]) | tap | choice | set (Aufgaben aus der Bibliothek)
 export const LESSONS = [
   { id: 'dame-vor-koenig', skill: 'matt', min: 4, prio: 10, title: 'Die gedeckte Dame',
-    why: 'Das Matt, das du am häufigsten übersiehst: Dame direkt vor dem König.',
+    why: 'Die gedeckte Dame direkt vor dem König ist eines der wichtigsten Mattbilder.',
     steps: [
       { t: 'info', fen: '6k1/5p1p/5PpQ/8/8/8/5PPP/6K1 w - - 0 1', arrows: ['h6g7', 'f6g7'], text: 'Eine Dame direkt vor dem König nimmt ihm fast alle Felder weg. Er kann sie nur schlagen, wenn sie ungedeckt ist. Der Bauer auf f6 deckt g7.' },
       { t: 'move', fen: '6k1/5p1p/5PpQ/8/8/8/5PPP/6K1 w - - 0 1', accept: 'mate', text: 'Setz matt.' },
@@ -12,7 +12,7 @@ export const LESSONS = [
       { t: 'set', src: 'm1', filter: 'qc', n: 6, text: 'Sechsmal dasselbe Muster, jedes Mal anders versteckt.' },
     ] },
   { id: 'weit-zurueck', skill: 'matt', min: 3, prio: 8, title: 'Matt aus der Ferne und rückwärts',
-    why: 'Matts über vier oder mehr Felder und Züge zurück siehst du fast nie sofort.',
+    why: 'Lange Linien und Züge zurück übersieht man leicht.',
     steps: [
       { t: 'info', fen: '6k1/5ppp/8/8/8/8/5PPP/Q5K1 w - - 0 1', arrows: ['a1a8'], text: 'Das Auge bleibt gern dort, wo gerade gekämpft wird. Matts kommen oft vom anderen Ende des Bretts.' },
       { t: 'move', fen: '6k1/5ppp/8/8/8/8/5PPP/Q5K1 w - - 0 1', accept: 'mate', text: 'Die drei Bauern sperren ihren eigenen König ein. Setz matt.' },
@@ -21,7 +21,7 @@ export const LESSONS = [
       { t: 'set', src: 'm1', filter: 'b', n: 4, text: 'Und jetzt rückwärts.' },
     ] },
   { id: 'vor-dem-zug', skill: 'veto', min: 4, prio: 9, title: 'Die Drei-Sekunden-Kontrolle',
-    why: 'Fast die Hälfte deiner verlorenen Gewinnchancen sind eingestellte Figuren und übersehene Angriffe.',
+    why: 'Wer jeden Zug kurz prüft, stellt weniger Figuren ein.',
     steps: [
       { t: 'info', fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1', arrows: ['f6h5'], text: 'Bevor du loslässt, stell dir den Zug als schon gespielt vor und frag nur eines: Welche Schachs und welche Schläge hat der Gegner jetzt?' },
       { t: 'move', fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1', accept: 'mate', text: 'Deine Dame ist angegriffen. Aber zuerst: Gibt es etwas Besseres als Weglaufen?' },
@@ -39,13 +39,13 @@ export const LESSONS = [
       { t: 'move', fen: '6k1/3r1ppp/8/3p4/8/2N5/3R1PPP/3R2K1 w - - 0 1', accept: ['c3d5'], text: 'Spiel es.' },
     ] },
   { id: 'patt', skill: 'verwerten', min: 4, prio: 7, title: 'Stalemate-Alarm',
-    why: 'Fünf gewonnene Rapid-Partien hast du selbst mit Stalemate beendet. Das sind 2,5 verschenkte Punkte.',
+    why: 'Stalemate macht aus einem ganzen Punkt einen halben.',
     steps: [
       { t: 'info', fen: '7k/8/8/8/8/8/5Q2/6K1 w - - 0 1', text: 'Hat der Gegner nur noch den König, stell vor jedem Zug eine Frage: Welches Feld bleibt ihm? Bleibt keins und steht er nicht im Schach, ist es Stalemate (Patt), also nur Remis.' },
       { t: 'choice', fen: '7k/8/8/6Q1/8/8/8/6K1 b - - 0 1', text: 'Schwarz ist am Zug. Welches Feld hat der König?', options: ['Keins, es ist Stalemate', 'Nur h7', 'g8 und h7'], right: 1, after: 'Nur h7. Ein Zug, der auch h7 nimmt, wäre Stalemate.' },
       { t: 'avoid', fen: '7k/8/8/6Q1/8/6K1/8/8 w - - 0 1', text: 'Nähere dich mit dem König, ohne h7 zu nehmen.', good: 'Gut. Er kann nur zwischen h7 und h8 pendeln, während dein König kommt.' },
-      { t: 'avoid', fen: 'q7/5qkp/2pK4/7r/8/8/3b4/8 b - - 9 47', own: true, text: 'Das war deine Partie. Hier kam Qa6 und es war Stalemate. Finde einen besseren Zug.', good: 'Der König darf ziehen oder steht im Schach. So bleibt es gewonnen.' },
-      { t: 'move', fen: '3Q4/7k/3Q4/6K1/8/8/8/8 w - - 9 64', own: true, accept: 'mate', text: 'Noch eine von dir. Zwei Damen, ein König: Setz matt.' },
+      { t: 'avoid', fen: '8/8/8/8/8/1k6/3q4/K7 b - - 0 1', text: 'Qc2 wäre hier Stalemate. Finde einen besseren Zug.', good: 'Der König darf ziehen oder steht im Schach. So bleibt es gewonnen.' },
+      { t: 'move', fen: '6k1/3Q4/8/4Q3/8/8/8/6K1 w - - 0 1', accept: 'mate', text: 'Zwei Damen, ein König: Setz matt.' },
       { t: 'play', id: 'patt1', text: 'Jetzt ganz ausspielen.' },
     ] },
   { id: 'leiter', skill: 'verwerten', min: 3, prio: 6, title: 'Treppenmatt',
@@ -65,7 +65,7 @@ export const LESSONS = [
       { t: 'play', id: 'dame', text: 'Jetzt komplett.' },
     ] },
   { id: 'freie-figur', skill: 'beute', min: 3, prio: 8, title: 'Selbst nachsehen, was frei ist',
-    why: 'Zurückschlagen klappt bei dir in 86 % der Fälle. Von allein eine freie Figur entdecken nur in 62 %.',
+    why: 'Zurückschlagen fällt leicht. Eine freie Figur von allein zu entdecken ist schwerer.',
     steps: [
       { t: 'info', fen: 'r1b1k2r/ppp2ppp/2n5/4p3/1q2P3/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 1', text: 'Nach jedem gegnerischen Zug zuerst: Was steht jetzt ungedeckt? Nicht nur die Figur, die gerade gezogen hat.' },
       { t: 'tap', fen: 'r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N1P/PPP2PP1/R1BQK2R w KQkq - 0 1', squares: ['g4'], text: 'Welche schwarze Figur ist angegriffen?', after: 'Der Läufer auf g4. Er ist vom Springer gedeckt, also Tausch, kein Geschenk. Auch das musst du sehen.' },
@@ -87,14 +87,14 @@ export const LESSONS = [
       { t: 'set', src: 'spiess', filter: '', n: 3, text: 'Beim Skewer (Spieß) steht die wertvolle Figur vorne.' },
     ] },
   { id: 'vorne-tauschen', skill: 'verwerten', min: 2, prio: 4, title: 'Vorne? Vereinfachen.',
-    why: 'Von 49 klar besseren Rapid-Partien hast du 17 nicht gewonnen.',
+    why: 'Auch eine klar bessere Stellung muss noch gewonnen werden.',
     steps: [
       { t: 'info', fen: '3r2k1/5ppp/8/8/8/8/3R1PPP/3RB1K1 w - - 0 1', arrows: ['d2d8'], text: 'Mit mehr Material ist jeder gleiche Tausch gut für dich. Weniger Figuren heißt weniger Tricks für den Gegner.' },
       { t: 'move', fen: '3r2k1/5ppp/8/8/8/8/3R1PPP/3RB1K1 w - - 0 1', accept: 'mate', text: 'Tauschen, und gleich noch mehr?' , line: true },
       { t: 'choice', fen: '3q2k1/5ppp/8/8/8/3Q4/5PPP/3R2K1 w - - 0 1', text: 'Du hast einen Turm mehr, der Gegner droht nichts. Was ist der einfachste Weg?', options: ['Damen tauschen', 'Mit der Dame angreifen', 'Bauern vorschieben'], right: 0, after: 'Qxd8 beendet jede Hoffnung des Gegners. Hier ist es sogar matt.' },
     ] },
   { id: 'eroeffnung-regeln', skill: 'eroeffnung', min: 3, prio: 6, title: 'Zehn Züge ohne Schaden',
-    why: 'Mit Schwarz stehst du nach acht Zügen im Schnitt schlechter. Drei Regeln reichen.',
+    why: 'Für einen guten Start reichen drei Regeln.',
     steps: [
       { t: 'info', fen: 'r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1', text: 'So soll es aussehen: Bauer im Zentrum, beide Springer und ein Läufer im Spiel, König rochiert. Die Dame wartet.' },
       { t: 'choice', fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2', text: 'Der Springer greift e5 an. Was ist am besten?', options: ['f6', 'Nc6', 'Qf6'], right: 1, after: 'Nc6 deckt und entwickelt. f6 schwächt den König, Qf6 nimmt dem Springer sein Feld.' },
